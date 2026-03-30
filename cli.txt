@@ -1,0 +1,5 @@
+python -m mani_skill.examples.demo_random_action -e "PushCube-v1"   --render-mode="rgb_array" --record-dir="videos"  --control-mode="pd_joint_delta_pos"
+
+python -m examples.baselines.sac.sac --env_id="PushCube-v1"   --num_envs=16 --utd=0.5 --buffer_size=500_000   --total_timesteps=500_000 --eval_freq=10_000 --control-mode="pd_joint_delta_pos"
+
+python -m examples.baselines.sac.sac --env_id="PushCube-v1" --num_envs=16 --utd=0.5 --buffer_size=500_000   --total_timesteps=1_000_000 --eval_freq=10_000 --control-mode="pd_joint_delta_pos" --save_train_video_freq=10 --num_steps=80 --num_eval_steps=80
